@@ -152,7 +152,10 @@ candidate = { title, date, url, source_url, location (if available) }
   - The CDN serves stale copies of event pages: two curls of one event returned Oct 9 and Oct 16.
     When a date disagrees with the calendar, confirm it in the logged-in browser before acting.
   - HackerX "Tallinn" is a template listed in 175+ cities (no venue, only €495+ employer tickets,
-    21:00 start). It is not a local event; leave it out.
+    21:00 start). It is not a local event; leave it out. WomenHack "Tallinn - Employer Ticket" is
+    the same pattern (address "Job Fair, Tallinn", €727 employer tickets, seen 2026-11-26), and so
+    is "Integrating Blockchain and AI | Tallinn" by Blockchain Smart Solutions (3,960 events,
+    "Online Event, Tallinn", €399).
 - **ECB** (`ecb.ee/calendar`): Goldmine of tech conferences.
   - Scan the full table for tech keywords (cyber, digital, AI, startup, blockchain, fintech, smart, IoT, cloud, etc.)
   - **Check ALL future years** in the year dropdown: click the search button to switch years. ECB lists events years in advance (2027, 2028, etc.)
@@ -188,6 +191,10 @@ candidate = { title, date, url, source_url, location (if available) }
     `calendar.api_id` from the page's `__NEXT_DATA__`, then call
     `api.lu.ma/calendar/get-items?calendar_api_id=<id>&period=future`. The full description is
     `description_mirror` (ProseMirror JSON) in `__NEXT_DATA__`.
+  - `api.lu.ma` rate-limits after a few quick calls ("You've exceeded our rate limit", seen
+    2026-11-26 after the two discover pages). Event and calendar pages on `luma.com` still load
+    then: read a calendar's "Upcoming" list in the browser, and curl an event page for its
+    `__NEXT_DATA__`.
   - **Private events never show up in discover.** Hosts' profiles list them. LIFT99's is
     `api.lu.ma/user/profile/events-hosting?user_api_id=usr-iF2XpCioWMMbHzf&period=future`, which
     is the only place Women in AI #5 appeared. Startup Estonia's event pages also link to private
