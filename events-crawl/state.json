@@ -1152,6 +1152,113 @@
       "year": 2027,
       "reason": "ignored",
       "declined_at": "2026-11-26"
+    },
+    {
+      "url": "https://luma.com/iqcn665d",
+      "title": "Morning Coffee: How to donate wisely?",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04"
+    },
+    {
+      "url": "https://fienta.com/tehisaru-andmeanaluus-indrek-seppo-topai",
+      "title": "TALLINN - Tehisaru töötuba: andmete ettevalmistus, analüüs ja tulemuste kontroll",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04"
+    },
+    {
+      "url": "https://fienta.com/tehisaru-arianaluusis-indrek-seppo-topai",
+      "title": "TALLINN - Tehisaru ärianalüüsis",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04"
+    },
+    {
+      "url": "https://discord.com/channels/410458811862745099/410467739161853955/1575902596525461725",
+      "title": "DLG Game Night (games and culture)",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04"
+    },
+    {
+      "url": "https://inkubaator.tallinn.ee/en/events/ai-in-the-new-buyer-journey-plan-your-2027-marketing-for-ai-search/",
+      "title": "AI in the new Buyer Journey: Make money from AI Search Marketing",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-04"
+    },
+    {
+      "url": "https://www.tehnopol.ee/en/event/startup-blizzard-220483/",
+      "title": "Tehnopol recommends | Startup Blizzard",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Calendar: Startup Blizzard, 2027-02-10 (luma.com/5ckb3jla)"
+    },
+    {
+      "url": "https://fienta.com/startup-blizzard",
+      "title": "Tehnopol recommends | Startup Blizzard",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Calendar: Startup Blizzard, 2027-02-10 (luma.com/5ckb3jla)"
+    },
+    {
+      "url": "https://www.tehnopol.ee/en/event/tehnopol-recommends-estonian-startup-awards-2026-220502/",
+      "title": "Tehnopol recommends | Estonian Startup Awards 2026",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Calendar: Estonian Startup Awards 2026, 2027-02-11"
+    },
+    {
+      "url": "https://fienta.com/tehnopol-soovitab-estonian-startup-awards-2026",
+      "title": "Tehnopol recommends | Estonian Startup Awards 2026",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Calendar: Estonian Startup Awards 2026, 2027-02-11"
+    },
+    {
+      "url": "https://fienta.com/world-usability-day-estonia-168319",
+      "title": "WUD Estonia 2027",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Calendar: WUD Estonia 2027 (World Usability Day Estonia), wud.ee; Fienta gives the date, 2027-03-03"
+    },
+    {
+      "url": "https://nordictechdays.com/",
+      "title": "Nordic Tech Days 2027",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "Nordic Testing Days renamed itself Nordic Tech Days; calendar entry of 2027-06-02"
+    },
+    {
+      "url": "https://nordictestingdays.eu/",
+      "title": "NordicTech Days 2027",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-04",
+      "note": "WhatWhen title for Nordic Tech Days 2027 (formerly Nordic Testing Days); calendar entry of 2027-06-02"
+    },
+    {
+      "url": "https://fienta.com/utleme-tehisarule-tere-tootuba-207476",
+      "title": "\"Ütleme tehisarule tere\" töötuba",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04",
+      "note": "Session of the Ütleme tehisarule tere series, declined earlier as fienta.com/s/utleme-tehisarule-tere-tootuba"
+    },
+    {
+      "url": "https://fienta.com/visioonikaart-2027-aasta-tehisaru-abil",
+      "title": "Tehisaru-matinée: Koostame tehisaru abil 2027. aasta visioonikaardi (vene keeles)",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-04",
+      "note": "Russian session of the matinée declined earlier as fienta.com/hermes-nebula-visioonikaart-2027-koos-ai"
     }
   ],
   "banned_series": [
