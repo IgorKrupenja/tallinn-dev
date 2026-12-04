@@ -1,5 +1,5 @@
 {
-  "_readme": "Memory of what NOT to offer again. The CALENDAR is the source of truth for what is already added - it is not mirrored here. This file only holds what the calendar cannot express: declined (offered and not picked) and banned_series. Schema: skill.md, section 'Candidate memory'. Hand-editing is fine; to un-decline something just delete its entry.",
+  "_readme": "Memory of what NOT to offer again. The CALENDAR is the source of truth for what is already added: it is not mirrored here. This file only holds what the calendar cannot express: declined (offered and not picked) and banned_series, plus newsletters (the newest issue already read of each newsletter source). Schema: skill.md, section 'Candidate memory'. Hand-editing is fine; to un-decline something just delete its entry.",
   "declined": [
     {
       "url": "https://www.disainioo.ee/2026-program/design-conference",

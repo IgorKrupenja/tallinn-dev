@@ -16,5 +16,12 @@
       "banned_at": "2026-08-27",
       "why": "Recurring paid generic founder networking - never relevant"
     }
-  ]
+  ],
+  "newsletters": {
+    "https://koodletter.com/archives": {
+      "url": "https://koodletter.com/newsletters/koodletter_nov26/",
+      "title": "Kood Letter #10 November 2026",
+      "checked_at": "2026-12-04"
+    }
+  }
 }

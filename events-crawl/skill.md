@@ -32,8 +32,9 @@ Required env vars:
 
 Also used: **`events-crawl/state.json`**, the memory of what Igor was offered and passed on, so
 the same events are never offered twice. What is already *added* is not tracked there; the
-calendar is the source of truth for that. See the **Candidate memory** section near the end of
-this file. If `state.json` is missing, create it from `state.example.json`.
+calendar is the source of truth for that. It also remembers the newest issue read of each
+newsletter source. See the **Candidate memory** section near the end of this file. If
+`state.json` is missing, create it from `state.example.json`.
 
 ## Overview
 
@@ -44,7 +45,8 @@ this file. If `state.json` is missing, create it from `state.example.json`.
 5. Filter: one pass drops what is already on the calendar AND what Igor already passed on
 6. Present ALL survivors in a numbered table
 7. User approves by number
-8. **Record the answer to `state.json`**: everything presented and not picked → `declined`
+8. **Record the answer to `state.json`**: everything presented and not picked → `declined`, and
+   the newest newsletter issue read → `newsletters`
 9. Add approved events using `events-add` skill
 10. Update Coda using `events-coda` skill
 11. **Commit and push `state.json`**: always, no asking (Step 10 below)
@@ -291,6 +293,18 @@ candidate = { title, date, url, source_url, location (if available) }
 
   Its times for Tehnopol events run an hour early (09:30 shown as 08:30, 14:00 as 13:00, seen
   2026-11-07). Take times from tehnopol.ee.
+- **Kood Letter** (`koodletter.com/archives`): a monthly newsletter whose issues end with an
+  "Upcoming Events" list (title, link, date, venue). Read only the issues that came out since the
+  last crawl: `newsletters["https://koodletter.com/archives"]` in `state.json` names the newest
+  issue already read, and Step 7 moves it on. The feed `https://koodletter.com/rss.xml` lists the
+  issues newest first: read every item above the stored `url`, and with no entry yet, only the
+  newest. No new issue means nothing to read, and the source still counts as crawled. curl works
+  for the feed and the issues.
+  - An issue comes out early the next month (#10 "November 2026" on 1 Dec) and lists events up to
+    about two months ahead. Skim its news part too, though it is mostly about the past month.
+  - Many items link to `tallinn.dev/estonia-it-events-8`, our own calendar: those events are on it
+    already, often under another title. For items linking to `whatwhen.events/events/<slug>`, find
+    the event in the WhatWhen API above and take its `source_event_url`.
 
 ## Step 3: Verify ALL Sources Were Crawled
 
@@ -523,6 +537,16 @@ add fails, the event correctly shows up again next crawl.
 
 Run this **even if he picks nothing** ("none of these" → all declined).
 
+If the crawl read newsletter issues, mark the newest one read, even when none of its events made
+the table. Do it here with the answer, not during the crawl, so a crawl that stops before Igor
+answers reads the issue again next time:
+
+```bash
+TALLINN_DEV_ROOT="${TALLINN_DEV_ROOT:-$HOME/Projects/tallinn-dev}"
+bun "$TALLINN_DEV_ROOT/events-crawl/candidates.ts" issue "$TALLINN_DEV_ROOT/events-crawl/state.json" \
+  https://koodletter.com/archives https://koodletter.com/newsletters/koodletter_nov26/ "Kood Letter #10 November 2026"
+```
+
 Edge cases:
 
 - **He replies to only part of the batch, then adds more later** ("also add 5"): run
@@ -531,8 +555,8 @@ Edge cases:
   bun candidates.ts unskip state.json "https://luma.com/xyz"   # url or title fragment
   ```
 - **He never answers the batch at all** and asks for something unrelated: do NOT record
-  declines: an unanswered batch is not a rejection. Keep `presented.json` and ask next time
-  whether to drop it.
+  declines or mark newsletter issues read: an unanswered batch is not a rejection. Keep
+  `presented.json` and ask next time whether to drop it.
 - **He wants a whole recurring series gone** ("stop showing me this", "ban that organizer"):
   ```bash
   bun candidates.ts ban state.json "The Founders Room" "The Founders Room (paid weekly)" "*"
@@ -598,8 +622,8 @@ Lives at `events-crawl/state.json`, next to this file. Committed to git (these a
 events, so there's no privacy concern, and history makes a bad entry easy to undo). Plain JSON on
 purpose: hand-editing and `git diff` are the recovery tools.
 
-**Two buckets only.** There is deliberately no `added` list: the calendar already records what
-was added, and mirroring it here would go stale the moment Igor deletes something.
+**No `added` list.** The calendar already records what was added, and mirroring it here would go
+stale the moment Igor deletes something.
 
 ```jsonc
 {
@@ -616,20 +640,28 @@ was added, and mirroring it here would go stale the moment Igor deletes somethin
       "source": "*",                 // bookmark URL to scope the ban, or "*" for global
       "banned_at": "2026-08-27",
       "why": "Paid weekly generic founder networking" }
-  ]
+  ],
+  "newsletters": {
+    // bookmark URL of a newsletter archive -> its newest issue already read (Step 7 sets it)
+    "https://koodletter.com/archives": {
+      "url": "https://koodletter.com/newsletters/koodletter_nov26/",
+      "title": "Kood Letter #10 November 2026",
+      "checked_at": "2026-12-04" }
+  }
 }
 ```
 
 `match` must be run through the same `normalize()` the filter uses: the `ban` subcommand does
 this for you, so prefer it over editing by hand.
 
-Helper (`events-crawl/candidates.ts`), all four subcommands:
+Helper (`events-crawl/candidates.ts`), all five subcommands:
 
 ```bash
 bun candidates.ts filter state.json candidates.json calendar.json > survivors.json
 bun candidates.ts record state.json presented.json "add 1 2 5"
 bun candidates.ts ban    state.json "<phrase>" "<label>" [source_url|*]
 bun candidates.ts unskip state.json "<url or title fragment>"
+bun candidates.ts issue  state.json <archive url> <issue url> "<issue title>"
 ```
 
 ## Common Pitfalls

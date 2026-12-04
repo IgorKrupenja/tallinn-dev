@@ -6,6 +6,8 @@
  * state.json only remembers the things the calendar cannot tell us:
  *   - declined: offered to Igor and not picked (silence is a "no")
  *   - banned_series: whole recurring series or organizers to never show again
+ * It also keeps newsletters: the newest issue of each newsletter source already read, so a crawl
+ * reads only the issues that came out since.
  *
  * The commands and file formats are in USAGE below, which is also printed on a bad command.
  */
@@ -16,6 +18,7 @@ usage:
   candidates.ts record  state.json presented.json "1 2 5"           -> non-picked -> declined
   candidates.ts ban     state.json "<match phrase>" "<label>" [source_url|*]
   candidates.ts unskip  state.json "<url or title fragment>"
+  candidates.ts issue   state.json <archive url> <issue url> "<issue title>"  -> newest issue read
 
 candidates.json: [{title, date, url, source_url, location?}]
 calendar.json:   raw \`gws calendar events list ... --page-all\` output (one JSON object per page,
@@ -45,7 +48,11 @@ type Declined = {
 /** A whole series to hide: `match` is a normalized phrase, `source` a bookmark URL or "*" for all. */
 type Ban = { match: string; label: string; source?: string | null; banned_at?: string; why?: string };
 
-type State = { declined: Declined[]; banned_series?: Ban[] };
+/** The newest issue of a newsletter already read for events. */
+type Issue = { url: string; title: string; checked_at: string };
+
+/** `newsletters` maps the bookmark URL of a newsletter archive to its newest issue read. */
+type State = { declined: Declined[]; banned_series?: Ban[]; newsletters?: Record<string, Issue> };
 
 /** The fields of a Google Calendar event read here. */
 type CalendarEvent = {
@@ -240,6 +247,15 @@ async function main(args: string[]): Promise<number> {
       );
       await save(statePath, state);
       console.log(`removed ${before - state.declined.length} declined entry(ies)`);
+      return 0;
+    }
+
+    case "issue": {
+      const [source, url, title] = rest;
+      if (!source || !url || title === undefined) return usage();
+      (state.newsletters ??= {})[source] = { url, title, checked_at: today };
+      await save(statePath, state);
+      console.log(`newest issue read from ${source}: ${title} (${url})`);
       return 0;
     }
 
