@@ -69,15 +69,15 @@ jq -r --arg folders "$BOOKMARKS_FOLDER" '
 
 For each bookmark URL, open it in the browser and figure out what's on the page. Don't rely on hardcoded per-site logic: read the snapshot and extract events based on what you see.
 
-**Browser:** use this repo's own browser, the playwright-cli session `tallinn-dev`, whose
+**Browser:** use the skills-kit browser, session `$PLAYWRIGHT_CLI_SESSION` when that is set, else `tallinn-dev`, whose
 persistent profile keeps Igor's logins. Reach it only through the repo's `node_modules/skills-kit/src/browser.ts` and
 `node_modules/skills-kit/src/tab.ts`, never through a `playwright-cli` on PATH. Check
-that it's open, and start it if `tallinn-dev` isn't listed:
+that it's open, and start it if that session isn't listed:
 
 ```bash
 TALLINN_DEV_ROOT="${TALLINN_DEV_ROOT:-$HOME/Projects/tallinn-dev}"
 bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" list
-# only if tallinn-dev isn't listed:
+# only if that session isn't listed:
 bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" open about:blank --headed
 ```
 

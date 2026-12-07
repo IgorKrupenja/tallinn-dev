@@ -34,8 +34,8 @@ Required env vars:
 
 The Coda table syncs from Google Calendar, but it does not auto-refresh. You must manually trigger a sync before working with the data.
 
-1. Open the doc **logged in**, in this repo's own browser: the playwright-cli session
-   `tallinn-dev`, whose persistent profile keeps Igor's logins, reached only through the repo's
+1. Open the doc **logged in**, in the skills-kit browser: session `$PLAYWRIGHT_CLI_SESSION` when that
+   is set, else `tallinn-dev`, whose persistent profile keeps Igor's logins, reached only through the repo's
    `node_modules/skills-kit/src/browser.ts` and `node_modules/skills-kit/src/tab.ts`. Other chats may be using
    it, and plain playwright-cli commands act on whichever tab is current, so work in a background
    tab of your own, under a tag no other chat uses (like `coda-<HHMM>`), and never touch tabs you
@@ -44,7 +44,7 @@ The Coda table syncs from Google Calendar, but it does not auto-refresh. You mus
    ```bash
    TALLINN_DEV_ROOT="${TALLINN_DEV_ROOT:-$HOME/Projects/tallinn-dev}"
    bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" list
-   # only if tallinn-dev isn't listed:
+   # only if that session isn't listed:
    bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" open about:blank --headed
 
    TAB="$TALLINN_DEV_ROOT/node_modules/skills-kit/src/tab.ts"

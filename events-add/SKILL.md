@@ -43,8 +43,8 @@ Use this date as reference when parsing event dates. If an event shows "Feb 13" 
 
 ### 1. Extract Full Content
 
-Open it in this repo's own browser (or use `web_fetch` as fallback) to get the full event
-description. The browser is the playwright-cli session `tallinn-dev`, whose persistent profile
+Open it in the skills-kit browser (or use `web_fetch` as fallback) to get the full event
+description. The browser is session `$PLAYWRIGHT_CLI_SESSION` when that is set, else `tallinn-dev`, whose persistent profile
 keeps Igor's logins; reach it only through the repo's
 `node_modules/skills-kit/src/browser.ts` and `node_modules/skills-kit/src/tab.ts`. Other chats may be using it, and plain playwright-cli commands act on
 whichever tab is current, so read the page in a background tab of your own, under a tag no other
@@ -53,7 +53,7 @@ chat uses (like `add-<HHMM>`), and never touch tabs you didn't open:
 ```bash
 TALLINN_DEV_ROOT="${TALLINN_DEV_ROOT:-$HOME/Projects/tallinn-dev}"
 bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" list
-# only if tallinn-dev isn't listed:
+# only if that session isn't listed:
 bun "$TALLINN_DEV_ROOT/node_modules/skills-kit/src/browser.ts" open about:blank --headed
 
 TAB="$TALLINN_DEV_ROOT/node_modules/skills-kit/src/tab.ts"
