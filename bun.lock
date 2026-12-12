@@ -30,7 +30,7 @@
 
     "playwright-core": ["playwright-core@1.66.0-alpha-1794252756000", "", { "bin": { "playwright-core": "cli.js" } }, "sha512-AiVQEDLnkpZfEhfXOpqzZA06guT1drbfdcDbV5gePzcr/GdB/9RXnc8FrvV2YNgju0w4JERJllO24n5PmZDQ+A=="],
 
-    "skills-kit": ["skills-kit@github:IgorKrupenja/skills-kit#dd8a0d7", { "dependencies": { "@googleworkspace/cli": "^0.22.5", "@playwright/cli": "^0.1.24" } }, "IgorKrupenja-skills-kit-dd8a0d7", "sha512-cXRps8XoTVybcD0j+PeRcMo3MhMzQJ/fOFGpKZRkp3fO3UZqRZ9S7gxWPgGkXMEE8gOHzPlSoDdgvjCqmHB/QA=="],
+    "skills-kit": ["skills-kit@github:IgorKrupenja/skills-kit#e34b25c", { "dependencies": { "@googleworkspace/cli": "^0.22.5", "@playwright/cli": "^0.1.24" } }, "IgorKrupenja-skills-kit-e34b25c", "sha512-HyS4PNPKQ536FoHb6wao47CGpRZygs6PNV8Sn1ScWbs7rZkJsYgGFV/0R5R1ho6o4VjK1LnX4FF95zpL5Fa6IQ=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
   }
