@@ -1259,6 +1259,51 @@
       "reason": "ignored",
       "declined_at": "2026-12-04",
       "note": "Russian session of the matinée declined earlier as fienta.com/hermes-nebula-visioonikaart-2027-koos-ai"
+    },
+    {
+      "url": "https://taltech.ee/en/events/phd-thesis-defence-shaymaa-mamdouh-mohammad-radwan-khalil",
+      "title": "PhD defence: Threat Modeling for Industrial Control Systems (Shaymaa Mamdouh Mohammad Radwan Khalil)",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-13"
+    },
+    {
+      "url": "https://fienta.com/no-more-fear-of-electricity-and-wires",
+      "title": "No more fear of electricity and wires.",
+      "year": 2026,
+      "reason": "ignored",
+      "declined_at": "2026-12-13"
+    },
+    {
+      "url": "https://hub.relexsolutions.com/relex-live-tallinn",
+      "title": "RELEX Live Tallinn",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-13"
+    },
+    {
+      "url": "https://www.tehnopol.ee/en/event/applied-research-programme-rup-securing-rd-funding-for-healthtech-startups-220502/",
+      "title": "Tehnopol recommends | Applied Research Programme (RUP): Securing R&D Funding for HealthTech Startups",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-13",
+      "note": "Tehnopol listing of Applied Research Programme (RUP) on luma.com/uq8qjk6o; calendar entry of 2027-01-13"
+    },
+    {
+      "url": "https://fienta.com/applied-research-programme-rup-securing-rd-funding-for-healthtech-startups",
+      "title": "Tehnopol recommends | Applied Research Programme (RUP): Securing R&D Funding for HealthTech Startups",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-13",
+      "note": "Tehnopol listing of Applied Research Programme (RUP) on luma.com/uq8qjk6o; calendar entry of 2027-01-13"
+    },
+    {
+      "url": "https://www.yogonet.com/international/news/2026/12/01/127546-hipther-sets-may-2027-dates-for-tallinn-summit-adds-riga-and-vilnius-meetups",
+      "title": "HIPTHER Baltics & Nordics",
+      "year": 2027,
+      "reason": "duplicate-of-calendar-event",
+      "declined_at": "2026-12-13",
+      "note": "Yogonet news item on HIPTHER Baltics & Nordics Summit 2027; calendar entry of 2027-05-18"
     }
   ],
   "banned_series": [
