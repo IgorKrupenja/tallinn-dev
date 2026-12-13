@@ -104,8 +104,10 @@ check, and locators click. For network details, catch the request while the page
 `const [req] = await Promise.all([p.waitForRequest(/<url pattern>/), p.reload()])`.
 
 Crawls need logins for Facebook, LinkedIn, Discord and Superhuman Docs. If a page asks for
-sign-in, pause and ask Igor to sign in in that browser's own window (it runs headed): signing in
-to his everyday browser doesn't carry over. Never switch to a fresh profile.
+sign-in, first run `bun ~/Projects/dotfiles/claude/browser-state.ts restore`, which adds back
+the cookies the browser lacks from its newest iCloud backup, and reload. Only if it still asks,
+pause and ask Igor to sign in in that browser's own window (it runs headed): signing in to his
+everyday browser doesn't carry over. Never switch to a fresh profile.
 
 **Collect ALL candidates across ALL sources before presenting to user.**
 
