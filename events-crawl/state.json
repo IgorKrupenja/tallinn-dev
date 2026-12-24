@@ -1304,6 +1304,48 @@
       "reason": "duplicate-of-calendar-event",
       "declined_at": "2026-12-13",
       "note": "Yogonet news item on HIPTHER Baltics & Nordics Summit 2027; calendar entry of 2027-05-18"
+    },
+    {
+      "url": "https://fienta.com/prime-ai-3-cases",
+      "title": "Как заставить AI работать на ваш бизнес: 3 кейса, которые можно применить сразу",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
+    },
+    {
+      "url": "https://fienta.com/tallinn-tehisaru-praktiline-tootuba-kontoritoo-spetsialistidele",
+      "title": "Tallinn - Tehisaru praktiline töötuba kontoritöö spetsialistidele",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
+    },
+    {
+      "url": "https://inkubaator.tallinn.ee/en/events/ehita-ai-ga-veebileht-mone-tunniga-2/",
+      "title": "Ehita AI-ga veebileht mõne tunniga",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
+    },
+    {
+      "url": "https://fienta.com/eka-design-showcase-2027",
+      "title": "EKA Design Showcase 2027",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
+    },
+    {
+      "url": "https://fienta.com/baltic-finreg-summit-2027",
+      "title": "Baltic FinReg Summit 2027",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
+    },
+    {
+      "url": "https://hve.ee/en/tartu-hydrogen-days-2027/",
+      "title": "Tartu Hydrogen Days 2027",
+      "year": 2027,
+      "reason": "ignored",
+      "declined_at": "2026-12-24"
     }
   ],
   "banned_series": [

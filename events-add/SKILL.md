@@ -88,6 +88,11 @@ bun "$TAB" close add-1830
 - **DO NOT summarize** - use the complete original text
 - **DO NOT translate** - preserve the original language
 - **Keep all formatting** - preserve line breaks, emphasis, emojis, etc.
+- **Stay under 8,192 characters.** Google Calendar cuts a longer description there and still reports
+  success (on 2026-12-24 a 12,723-character text came back ending mid-sentence). Shorten such a text
+  before inserting it: drop page clutter first, then bullet lists and break descriptions, keep the
+  rest verbatim and end with a link to the full programme. Then check that the description Google
+  returns is as long as the one you sent.
 
 ### 3. Resolve Location
 
