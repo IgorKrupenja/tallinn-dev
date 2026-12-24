@@ -64,8 +64,11 @@ type CalendarEvent = {
 /** One page of a calendar dump: gws keeps the events in `items`, gog kept them in `events`. */
 type CalendarPage = CalendarEvent[] | { items?: CalendarEvent[]; events?: CalendarEvent[] };
 
-/** What is already on the calendar: normalized event URLs and title+year keys. */
-type Calendar = { urls: Set<string>; keys: Set<string> };
+/** Normalized URL -> the years of the events that have it, with null for an unknown year. */
+type UrlYears = Map<string, Set<number | null>>;
+
+/** What is already on the calendar: event URLs with their years, and title+year keys. */
+type Calendar = { urls: UrlYears; keys: Set<string> };
 
 /** Title -> match key. Drops digits, punctuation and emoji; keeps EN/ET/RU words. */
 function normalize(title: string | null | undefined): string {
@@ -105,11 +108,27 @@ function yearOf(entry: { year?: unknown; date?: unknown; start?: unknown }): num
 /** The Set key for a normalized title and its year. */
 const titleYear = (title: string, year: number | null) => JSON.stringify([title, year]);
 
+/** Note that an event of this year has this URL. */
+function addUrl(urls: UrlYears, url: string, year: number | null): void {
+  const years = urls.get(url);
+  if (years) years.add(year);
+  else urls.set(url, new Set([year]));
+}
+
+/**
+ * Whether an event of the same year has this URL. The year counts because organizers reuse links:
+ * Fienta sells W3N 2027 at fienta.com/w3n-2026. An unknown year on either side matches any year.
+ */
+function hasUrl(urls: UrlYears, url: string, year: number | null): boolean {
+  const years = urls.get(url);
+  return years !== undefined && (year === null || years.has(year) || years.has(null));
+}
+
 /** The first n characters of text, counted in code points so an emoji is never cut in half. */
 const firstChars = (text: string, n: number) => [...text].slice(0, n).join("");
 
 /**
- * Read a calendar dump: the URLs and title+year keys of the events on the calendar.
+ * Read a calendar dump: the URLs, years and title+year keys of the events on the calendar.
  *
  * gws writes one JSON object per page, so the file may hold several objects one after another.
  * Every event written by events-add has its URL on the first line of the description.
@@ -121,23 +140,25 @@ async function loadCalendar(path: string): Promise<Calendar> {
     Array.isArray(page) ? page : (page.items ?? page.events ?? []),
   );
 
-  const urls = new Set<string>();
+  const urls: UrlYears = new Map();
   const keys = new Set<string>();
   for (const event of events) {
     const description = (event.description || "").replace(/<[^>]+>/g, ""); // older rows are HTML
     const url = /https?:\/\/\S+/.exec(description.split("\n")[0]!);
-    if (url) urls.add(normUrl(url[0]));
     const start = event.start ?? {};
-    const year = /^\d{4}/.exec(start.dateTime || start.date || "");
-    keys.add(titleYear(normalize(event.summary), year ? Number(year[0]) : null));
+    const digits = /^\d{4}/.exec(start.dateTime || start.date || "");
+    const year = digits ? Number(digits[0]) : null;
+    if (url) addUrl(urls, normUrl(url[0]), year);
+    keys.add(titleYear(normalize(event.summary), year));
   }
   return { urls, keys };
 }
 
 /** The candidates to show. Says on stderr which ones are hidden and why. */
 function filterCandidates(state: State, candidates: Candidate[], calendar: Calendar | null): Candidate[] {
-  const added = calendar ?? { urls: new Set<string>(), keys: new Set<string>() };
-  const declinedUrls = new Set(state.declined.filter(e => e.url).map(e => normUrl(e.url)));
+  const added: Calendar = calendar ?? { urls: new Map(), keys: new Set() };
+  const declinedUrls: UrlYears = new Map();
+  for (const e of state.declined) if (e.url) addUrl(declinedUrls, normUrl(e.url), yearOf(e));
   const declinedKeys = new Set(state.declined.map(e => titleYear(normalize(e.title), yearOf(e))));
   const bans = state.banned_series ?? [];
 
@@ -146,9 +167,9 @@ function filterCandidates(state: State, candidates: Candidate[], calendar: Calen
     const url = normUrl(candidate.url);
     const title = normalize(candidate.title);
     const year = yearOf(candidate);
-    if (url && added.urls.has(url)) return "already on calendar (url)";
+    if (url && hasUrl(added.urls, url, year)) return "already on calendar (url)";
     if (year !== null && added.keys.has(titleYear(title, year))) return `already on calendar (title+${year})`;
-    if (url && declinedUrls.has(url)) return "declined earlier (url)";
+    if (url && hasUrl(declinedUrls, url, year)) return "declined earlier (url)";
     if (year !== null && declinedKeys.has(titleYear(title, year))) return `declined earlier (title+${year})`;
     const sources = ["*", candidate.source_url ?? null];
     const ban = bans.find(b => sources.includes(b.source ?? null) && title.includes(b.match));

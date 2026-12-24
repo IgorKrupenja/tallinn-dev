@@ -374,12 +374,14 @@ Matching is deliberately layered, because the same event reappears in different 
 
 | Layer | Source | Catches |
 | --- | --- | --- |
-| Normalized URL | calendar, then `declined` | utm/fbclid params, `www.`, trailing slash, `/et/` vs `/en/`, http/https |
+| Normalized URL **+ year** | calendar, then `declined` | utm/fbclid params, `www.`, trailing slash, `/et/` vs `/en/`, http/https |
 | Normalized title **+ year** | calendar, then `declined` | same event surfaced via a different link (e.g. ECB links a Facebook post one year and the official site the next) |
 | `banned_series` | `state.json` | whole recurring series / organizers, by title phrase, scoped to one source or `*` |
 
 **The year is part of the key on purpose.** Declining *Cloud Tech Tallinn 2027* must NOT hide
 *Cloud Tech Tallinn 2028*: annual conferences are the norm here. Series bans ignore the year.
+The same goes for links, because organizers reuse them: Fienta sells W3N 2027 at
+`fienta.com/w3n-2026`. A link hides an event only when the years match or one of them is unknown.
 
 **Aliases.** Occasionally a source lists an event that IS on the calendar but under a different
 title, date *and* URL, so neither layer matches: e.g. ECB carries a phantom `02.10` row for the
